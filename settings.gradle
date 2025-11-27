@@ -1,0 +1,6 @@
+rootProject.name = 'embulk'
+include 'embulk-core'
+include 'embulk-deps'
+include 'embulk-ruby'
+include 'embulk-junit4'
+include 'test-helpers'
