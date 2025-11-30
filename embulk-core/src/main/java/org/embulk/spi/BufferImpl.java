@@ -15,8 +15,7 @@ public class BufferImpl extends Buffer {
         this.offset = offset;
         this.capacity = capacity;
         this.filled = offset;
-        if (array.length < offset + capacity) {
-            // TODO
+        if (array.length <= offset + capacity) {
             throw new IllegalStateException("capacity out of bound");
         }
     }
