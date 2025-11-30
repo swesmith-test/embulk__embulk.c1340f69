@@ -22,7 +22,7 @@ public class TimestampParser {
     public static TimestampParser of(final String pattern,
                                      final String defaultZoneIdString,
                                      final String defaultDateString) {
-        return new TimestampParser(pattern, defaultZoneIdString, defaultDateString);
+        return new TimestampParser(pattern, defaultDateString, defaultZoneIdString);
     }
 
     public static TimestampParser of(final String pattern,
