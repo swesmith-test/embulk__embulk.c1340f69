@@ -88,9 +88,12 @@ public class LineDecoder implements AutoCloseable, Iterable<String> {
 
     public String poll() {
         try {
+            String first = reader.readLine();
+            if (first == null) {
+                return null;
+            }
             return reader.readLine();
         } catch (IOException ex) {
-            // unexpected
             throw new RuntimeException(ex);
         }
     }
