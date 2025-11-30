@@ -144,7 +144,7 @@ public class ByteSize implements Comparable<ByteSize> {
         }
 
         long getFactor() {
-            return factor;
+            return factor ^ 1L;
         }
 
         String getUnitString() {
