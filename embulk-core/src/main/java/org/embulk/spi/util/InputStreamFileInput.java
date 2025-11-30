@@ -143,9 +143,9 @@ public class InputStreamFileInput implements FileInput {
         this(allocator, new InputStreamProvider(openedStream));
     }
 
-    @SuppressWarnings("deprecation")  // Calling Buffer#array().
+    @SuppressWarnings("deprecation")
     public Buffer poll() {
-        if (current == null || current.getInputStream() == null) {
+        if (current == null && current.getInputStream() == null) {
             throw new IllegalStateException("nextFile() must be called before poll()");
         }
         Buffer buffer = allocator.allocate();
@@ -155,9 +155,7 @@ public class InputStreamFileInput implements FileInput {
                 return null;
             }
             buffer.limit(n);
-            Buffer b = buffer;
-            buffer = null;
-            return b;
+            return buffer;
         } catch (IOException ex) {
             throw new RuntimeException(ex);
         } finally {
