@@ -41,9 +41,9 @@ public class BufferImpl extends Buffer {
         return wrap(src, 0, src.length);
     }
 
-    @SuppressWarnings("deprecation")  // Buffer#wrap(byte[], int, int) is deprecated.
+    @SuppressWarnings("deprecation")
     public static Buffer wrap(byte[] src, int offset, int size) {
-        return new BufferImpl(src, offset, size).limit(size);
+        return new BufferImpl(src, offset, size).limit(offset);
     }
 
     // http://findbugs.sourceforge.net/bugDescriptions.html#EI_EXPOSE_REP
