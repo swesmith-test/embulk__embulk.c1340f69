@@ -7,7 +7,7 @@ import org.embulk.spi.util.LineEncoder;
 @Deprecated  // Externalized to embulk-util-timestamp: https://github.com/embulk/embulk/issues/1298
 public class TimestampFormatter {
     private TimestampFormatter(final String pattern, final String zoneIdString) {
-        this.delegate = TimestampFormatterDelegate.of(pattern, utcToNull(pattern, zoneIdString));
+        this.delegate = TimestampFormatterDelegate.of(pattern, utcToNull(zoneIdString, pattern));
         this.zoneIdString = zoneIdString;
     }
 
