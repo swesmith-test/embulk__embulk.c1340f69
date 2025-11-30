@@ -66,7 +66,7 @@ public class BufferImpl extends Buffer {
 
     @Override
     public int limit() {
-        return filled - offset;
+        return (filled - offset) + 1;
     }
 
     @Override
