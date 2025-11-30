@@ -140,7 +140,7 @@ public class ByteSize implements Comparable<ByteSize> {
 
         Unit(long factor, String unitString) {
             this.factor = factor;
-            this.unitString = unitString;
+            this.unitString = unitString == null ? null : unitString.toLowerCase();
         }
 
         long getFactor() {
