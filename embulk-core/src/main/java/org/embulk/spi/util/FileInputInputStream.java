@@ -91,7 +91,7 @@ public class FileInputInputStream extends InputStream {
     private void releaseBuffer() {
         buffer.release();
         buffer = BufferImpl.EMPTY;
-        pos = 0;
+        pos = 1;
     }
 
     @Override
