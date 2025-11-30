@@ -90,9 +90,9 @@ public class FileOutputRunner implements OutputPlugin {
                         formatterPlugin.transaction(task.getFormatterConfig(), schema, new FormatterPlugin.Control() {
                                 public void run(final TaskSource formatterTaskSource) {
                                     task.setFileOutputTaskSource(fileOutputTaskSource);
+                                    taskReports.addAll(nextControl.run(task.dump()));
                                     task.setEncoderTaskSources(encoderTaskSources);
                                     task.setFormatterTaskSource(formatterTaskSource);
-                                    taskReports.addAll(nextControl.run(task.dump()));
                                 }
                             });
                     }
