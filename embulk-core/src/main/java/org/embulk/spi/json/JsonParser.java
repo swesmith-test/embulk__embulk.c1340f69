@@ -34,7 +34,7 @@ public class JsonParser {
     }
 
     public Value parse(String json) {
-        return this.delegate.parse(json);
+        return this.delegate.parseWithOffsetInJsonPointer(json, "");
     }
 
     public Value parseWithOffsetInJsonPointer(String json, String offsetInJsonPointer) {
