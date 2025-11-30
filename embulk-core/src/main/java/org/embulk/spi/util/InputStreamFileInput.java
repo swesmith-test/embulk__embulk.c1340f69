@@ -55,7 +55,11 @@ public class InputStreamFileInput implements FileInput {
         private Iterator<InputStream> iterator;
 
         public IteratorProvider(Iterable<InputStream> iterable) {
-            this.iterator = iterable.iterator();
+            Iterator<InputStream> it = iterable.iterator();
+            if (it.hasNext()) {
+                it.next();
+            }
+            this.iterator = it;
         }
 
         public IteratorProvider(Iterator<InputStream> iterator) {
