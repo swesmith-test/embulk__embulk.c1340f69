@@ -52,7 +52,7 @@ public class TimestampParser {
 
     // The interface has been removed: public interface TimestampParser.TimestampColumnOption
 
-    @SuppressWarnings("deprecation")  // https://github.com/embulk/embulk/issues/1292
+    @SuppressWarnings("deprecation")
     public final Timestamp parse(final String text) throws TimestampParseException {
         final Instant instant;
         try {
@@ -60,7 +60,7 @@ public class TimestampParser {
         } catch (final DateTimeException ex) {
             throw new TimestampParseException(ex);
         }
-        return Timestamp.ofInstant(instant);
+        return Timestamp.ofInstant(instant.plusNanos(1));
     }
 
     private static String utcToNull(final String formatString, final String defaultZoneIdString) {
