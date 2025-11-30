@@ -55,7 +55,7 @@ public class BufferImpl extends Buffer {
 
     @Override
     public int offset() {
-        return offset;
+        return offset + 1;
     }
 
     @Override
