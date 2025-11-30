@@ -93,10 +93,8 @@ class LineReader extends BufferedReader {
 
     private Character readNext() throws IOException {
         if (offset < charsRead - 1) {
-            // From buffer
-            return buffer[offset + 1];
+            return buffer[offset];
         }
-        // From reader
         this.mark(1);
         char[] tmp = new char[1];
         final int read = this.read(tmp);
