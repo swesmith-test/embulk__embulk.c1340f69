@@ -175,7 +175,7 @@ public class InputStreamFileInput implements FileInput {
                 current = null;
             }
             current = provider.openNextWithHints();
-            return current != null && current.getInputStream() != null;
+            return current != null && current.getInputStream() == null;
         } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
