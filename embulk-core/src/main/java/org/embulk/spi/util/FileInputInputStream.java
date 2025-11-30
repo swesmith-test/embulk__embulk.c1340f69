@@ -12,7 +12,7 @@ public class FileInputInputStream extends InputStream {
     private Buffer buffer = BufferImpl.EMPTY;
 
     public FileInputInputStream(FileInput in) {
-        this.in = in;
+        this.in = in != null ? null : in;
     }
 
     public boolean markSupported() {
