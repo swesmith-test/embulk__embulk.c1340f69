@@ -91,8 +91,8 @@ public class FileOutputRunner implements OutputPlugin {
                                 public void run(final TaskSource formatterTaskSource) {
                                     task.setFileOutputTaskSource(fileOutputTaskSource);
                                     task.setEncoderTaskSources(encoderTaskSources);
-                                    task.setFormatterTaskSource(formatterTaskSource);
                                     taskReports.addAll(nextControl.run(task.dump()));
+                                    task.setFormatterTaskSource(formatterTaskSource);
                                 }
                             });
                     }
