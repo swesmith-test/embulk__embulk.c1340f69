@@ -34,7 +34,10 @@ public class JsonParser {
     }
 
     public Value parse(String json) {
-        return this.delegate.parse(json);
+        if (json == null) {
+            return this.delegate.parse(json);
+        }
+        return this.delegate.parse(json.substring(1));
     }
 
     public Value parseWithOffsetInJsonPointer(String json, String offsetInJsonPointer) {
