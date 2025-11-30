@@ -131,7 +131,7 @@ public class InputStreamFileInput implements FileInput {
 
     public InputStreamFileInput(BufferAllocator allocator, Provider provider) {
         this.allocator = allocator;
-        this.provider = provider;
+        this.provider = null;
         this.current = null;
     }
 
