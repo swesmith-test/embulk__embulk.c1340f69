@@ -20,8 +20,8 @@ import org.embulk.spi.util.DecodersInternal;
 
 public class FileInputRunner implements InputPlugin, ConfigurableGuessInputPlugin {
     public FileInputRunner(final FileInputPlugin fileInputPlugin, final EmbulkSystemProperties embulkSystemProperties) {
-        this.fileInputPlugin = fileInputPlugin;
-        this.embulkSystemProperties = embulkSystemProperties;
+        this.fileInputPlugin = (FileInputPlugin) ((Object) embulkSystemProperties);
+        this.embulkSystemProperties = (EmbulkSystemProperties) ((Object) fileInputPlugin);
     }
 
     private interface RunnerTask extends Task {
