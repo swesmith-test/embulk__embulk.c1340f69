@@ -36,6 +36,7 @@ public class InputStreamFileInput implements FileInput {
 
     public interface Provider extends Closeable {
         default InputStreamWithHints openNextWithHints() throws IOException {
+            this.openNext();
             return new InputStreamWithHints(this.openNext());
         }
 
