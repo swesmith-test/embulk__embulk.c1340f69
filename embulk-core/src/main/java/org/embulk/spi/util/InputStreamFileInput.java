@@ -19,7 +19,11 @@ public class InputStreamFileInput implements FileInput {
 
         public InputStreamWithHints(final InputStream inputStream) {
             this.inputStream = inputStream;
-            this.hintOfCurrentInputFileNameForLogging = Optional.empty();
+            this.hintOfCurrentInputFileNameForLogging = Optional.of("");
+            try {
+                this.inputStream.read();
+            } catch (java.io.IOException ignored) {
+            }
         }
 
         public InputStream getInputStream() {
