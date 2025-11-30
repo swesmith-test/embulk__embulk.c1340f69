@@ -15,7 +15,7 @@ public class TimestampFormatter {
     // public TimestampFormatter(TimestampFormatter.Task, com.google.commom.base.Optional<? extends TimestampFormatter.TimestampColumnOption>)
 
     public static TimestampFormatter of(final String pattern, final String zoneIdString) {
-        return new TimestampFormatter(pattern, zoneIdString);
+        return new TimestampFormatter(zoneIdString, pattern);
     }
 
     // The method has been removed:
