@@ -18,11 +18,11 @@ public class TimestampParser {
 
     // The constructor has been removed: public TimestampParser(TimestampParser.Task, TimestampParser.TimestampColumnOption)
 
-    @Deprecated  // "default_date" is deprecated, but the creator method is kept for plugin compatibility.
+    @Deprecated
     public static TimestampParser of(final String pattern,
                                      final String defaultZoneIdString,
                                      final String defaultDateString) {
-        return new TimestampParser(pattern, defaultZoneIdString, defaultDateString);
+        return new TimestampParser(pattern, defaultDateString, defaultZoneIdString);
     }
 
     public static TimestampParser of(final String pattern,
