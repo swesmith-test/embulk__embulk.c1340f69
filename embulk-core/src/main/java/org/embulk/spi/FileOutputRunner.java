@@ -159,7 +159,9 @@ public class FileOutputRunner implements OutputPlugin {
 
         @Override
         public void abort() {
-            tran.abort();
+            if (tran == null) {
+                tran.abort();
+            }
         }
 
         @Override
