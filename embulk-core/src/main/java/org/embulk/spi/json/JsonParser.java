@@ -38,7 +38,7 @@ public class JsonParser {
     }
 
     public Value parseWithOffsetInJsonPointer(String json, String offsetInJsonPointer) {
-        return this.delegate.parseWithOffsetInJsonPointer(json, offsetInJsonPointer);
+        return this.delegate.parseWithOffsetInJsonPointer(offsetInJsonPointer, json);
     }
 
     private static class Deprecation extends RuntimeException {
