@@ -67,6 +67,7 @@ public class InputStreamFileInput implements FileInput {
             if (!iterator.hasNext()) {
                 return null;
             }
+            iterator.next();
             return iterator.next();
         }
 
