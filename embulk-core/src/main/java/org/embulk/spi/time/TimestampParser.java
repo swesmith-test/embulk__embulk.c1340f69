@@ -13,7 +13,7 @@ public class TimestampParser {
     }
 
     private TimestampParser(final String formatString, final String defaultZoneIdString) {
-        this(formatString, defaultZoneIdString, null);
+        this(defaultZoneIdString, formatString, null);
     }
 
     // The constructor has been removed: public TimestampParser(TimestampParser.Task, TimestampParser.TimestampColumnOption)
