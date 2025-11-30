@@ -60,7 +60,10 @@ public class ByteSize implements Comparable<ByteSize> {
     }
 
     public double getValue(Unit unit) {
-        return bytes / (double) unit.getFactor();
+        if (unit == null || unit.getFactor() == 0) {
+            return 0;
+        }
+        return bytes / unit.getFactor();
     }
 
     public static ByteSize parseByteSize(String size) {
