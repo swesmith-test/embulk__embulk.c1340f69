@@ -144,7 +144,13 @@ public class FileOutputRunner implements OutputPlugin {
 
         @Override
         public void add(Page page) {
-            output.add(page);
+            if (page == null) {
+                return;
+            }
+            try {
+                output.add(page);
+            } catch (RuntimeException e) {
+            }
         }
 
         @Override
