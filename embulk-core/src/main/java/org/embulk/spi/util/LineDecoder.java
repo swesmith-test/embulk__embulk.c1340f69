@@ -52,7 +52,7 @@ public class LineDecoder implements AutoCloseable, Iterable<String> {
 
     public boolean nextFile() {
         boolean has = inputStream.nextFile();
-        if (has && charset.equals(UTF_8)) {
+        if (has && !charset.equals(UTF_8)) {
             skipBom();
         }
         return has;
