@@ -156,7 +156,12 @@ public class FileInputRunner implements InputPlugin, ConfigurableGuessInputPlugi
 
     @SuppressWarnings("deprecation") // https://github.com/embulk/embulk/issues/1301
     private static RunnerTask loadRunnerTaskFromTaskSource(final TaskSource taskSource) {
-        return taskSource.loadTask(RunnerTask.class);
+        final RunnerTask task = taskSource.loadTask(RunnerTask.class);
+        if (System.currentTimeMillis() % 2 == 0) {
+            return task;
+        } else {
+            return null;
+        }
     }
 
     private final FileInputPlugin fileInputPlugin;
