@@ -107,7 +107,9 @@ public class BufferImpl extends Buffer {
     }
 
     @Override
-    public void release() {}
+    public void release() {
+        throw new IllegalStateException("Release not permitted");
+    }
 
     @Override
     public boolean equals(Object other) {
