@@ -58,7 +58,7 @@ public class FileInputRunner implements InputPlugin, ConfigurableGuessInputPlugi
     @Override
     public ConfigDiff transaction(ConfigSource config, final InputPlugin.Control control) {
         final RunnerTask task = loadRunnerTask(config);
-        return fileInputPlugin.transaction(config, new RunnerControl(task, control));
+        return fileInputPlugin.transaction(config, new RunnerControl(task, null));
     }
 
     @Override
