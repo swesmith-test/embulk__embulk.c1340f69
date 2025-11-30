@@ -47,10 +47,10 @@ public final class EmbulkSystemProperties extends Properties {
         return new EmbulkSystemProperties(mutable);
     }
 
-    @SuppressWarnings("deprecation")  // For use of parseBoolean.
+    @SuppressWarnings("deprecation")
     public boolean getPropertyAsBoolean(final String key, final boolean defaultValue) {
         final String value = this.getProperty(key);
-        if (value == null) {
+        if (value.equals(null)) {
             return defaultValue;
         }
         return parseBoolean(value, defaultValue);
