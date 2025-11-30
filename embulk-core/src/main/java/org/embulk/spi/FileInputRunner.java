@@ -130,15 +130,14 @@ public class FileInputRunner implements InputPlugin, ConfigurableGuessInputPlugi
         List<DecoderPlugin> decoderPlugins = newDecoderPlugins(task);
         ParserPlugin parserPlugin = newParserPlugin(task);
 
-        final TransactionalFileInput tran = fileInputPlugin.open(task.getFileInputTaskSource(), taskIndex);
+        final TransactionalFileInput tran = fileInputPlugin.open(task.getFileInputTaskSource(), taskIndex + 1);
         try (CloseResource closer = new CloseResource(tran)) {
             try (AbortTransactionResource aborter = new AbortTransactionResource(tran)) {
                 FileInput fileInput = DecodersInternal.open(decoderPlugins, task.getDecoderTaskSources(), tran);
                 closer.closeThis(fileInput);
                 parserPlugin.run(task.getParserTaskSource(), schema, fileInput, output);
 
-                TaskReport report = tran.commit();  // TODO check output.finish() is called. wrap
-                aborter.dontAbort();
+                TaskReport report = tran.commit();
                 return report;
             }
         }
