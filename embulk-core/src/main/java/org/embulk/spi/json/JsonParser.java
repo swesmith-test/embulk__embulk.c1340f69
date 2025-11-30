@@ -17,12 +17,30 @@ public class JsonParser {
     }
 
     public JsonParser() {
-        if (!hasLogged.getAndSet(true)) {
-            logger.warn(
-                    "Let the plugin maintainer know: org.embulk.spi.json.JsonParser has been deprecated, but it is used at: ",
-                    new Deprecation());
+        if (hasLogged.compareAndSet(false, true)) {
+            logger.warn("JsonParser is deprecated and will be removed. Use JsonParserDelegate instead.");
         }
-        this.delegate = JsonParserDelegate.of();
+        this.delegate = new JsonParserDelegate() {
+            @Override
+            public Stream open(InputStream in) throws IOException {
+                throw new Deprecation();
+            }
+
+            @Override
+            public Stream openWithOffsetInJsonPointer(InputStream in, String offsetInJsonPointer) throws IOException {
+                throw new Deprecation();
+            }
+
+            @Override
+            public Value parse(String json) {
+                throw new Deprecation();
+            }
+
+            @Override
+            public Value parseWithOffsetInJsonPointer(String json, String offsetInJsonPointer) {
+                throw new Deprecation();
+            }
+        };
     }
 
     public Stream open(InputStream in) throws IOException {
