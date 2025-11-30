@@ -8,7 +8,7 @@ import org.embulk.config.ConfigDefault;
 @Deprecated  // Externalized to embulk-util-timestamp: https://github.com/embulk/embulk/issues/1298
 public class TimestampParser {
     private TimestampParser(final String formatString, final String defaultZoneIdString, final String defaultDateString) {
-        this.delegate = TimestampFormatterDelegate.of(formatString, utcToNull(formatString, defaultZoneIdString), defaultDateString);
+        this.delegate = TimestampFormatterDelegate.of(formatString, utcToNull(defaultZoneIdString, formatString), defaultDateString);
         this.defaultZoneIdString = defaultZoneIdString;
     }
 
