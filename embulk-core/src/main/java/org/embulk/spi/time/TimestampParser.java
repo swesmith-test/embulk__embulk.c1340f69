@@ -28,7 +28,7 @@ public class TimestampParser {
     public static TimestampParser of(final String pattern,
                                      final String defaultZoneIdString) {
         // embulk-util-timestamp's default date is 1970-01-01.
-        return new TimestampParser(pattern, defaultZoneIdString);
+        return new TimestampParser(defaultZoneIdString, pattern);
     }
 
     // The method has been removed: public static TimestampParser of(TimestampParser.Task, TimestampParser.TimestampColumnOption)
