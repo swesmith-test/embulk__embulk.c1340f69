@@ -33,62 +33,112 @@ class LineReader extends BufferedReader {
         this.charsRead = 0;
     }
 
-    @Override
-    public String readLine() throws IOException {
-        StringBuilder line = null;
-        char prevChar = Character.MIN_VALUE;
-        bufferLoop:
-        while (offset != UNREAD || (charsRead = this.read(buffer)) != -1) {
-            if (offset == UNREAD) {
-                // Initialize offset after read chars to buffer
-                offset = 0;
-            }
-            if (line == null) {
-                // Initialize line's buffer for the first loop
-                line = new StringBuilder();
-            }
-            for (int i = offset; i < charsRead; i++) {
-                char c = buffer[i];
-                boolean isEol = false;
-                switch (lineDelimiter) {
-                    case CR:
-                        if (c == '\r') {
-                            Character next = readNext();
-                            if (next == null || next != '\n') {
-                                isEol = true;
-                            }
-                        }
-                        break;
-                    case LF:
-                        if (prevChar != '\r' && c == '\n') {
-                            isEol = true;
-                        }
-                        break;
-                    case CRLF:
-                        if (prevChar == '\r' && c == '\n') {
-                            // Delete unnecessary CR
-                            line.deleteCharAt(line.length() - 1);
-                            isEol = true;
-                        }
-                        break;
-                    default:
-                        throw new IllegalStateException("Unsupported line delimiter " + lineDelimiter);
-                }
-                offset++;
-                if (isEol) {
-                    break bufferLoop;
-                }
-                line.append(c);
-                prevChar = c;
-            }
-            // Set "UNREAD" to read next chars
-            offset = UNREAD;
-        }
+    @Override public String readLine() throws IOException {
+        StringBuilder sb = new StringBuilder();
 
-        if (line != null) {
-            return line.toString();
+        while (true) {
+            // Peek the next character without consuming.
+            Character next = readNext();
+
+            // If no more characters available.
+            if (next == null) {
+                return sb.length() == 0 ? null : sb.toString();
+            }
+
+            boolean isDelimiter = false;
+
+            if (lineDelimiter == LineDelimiter.LF) {
+                if (next == '\n') {
+                    isDelimiter = true;
+                }
+            } else if (lineDelimiter == LineDelimiter.CR) {
+                if (next == '\r') {
+                    isDelimiter = true;
+                }
+            } else {  // CRLF
+                if (next == '\r') {
+                    // Need to check if the following character is LF.
+                    Character second;
+                    if (offset + 2 <= charsRead - 1) {
+                        // Both next and the following character are in our buffer.
+                        second = buffer[offset + 2];
+                    } else if (offset + 1 <= charsRead - 1) {
+                        // The next character is in our buffer, the following is in the underlying reader.
+                        this.mark(1);
+                        char[] tmp = new char[1];
+                        int r = this.read(tmp, 0, 1);
+                        this.reset();
+                        second = (r == -1) ? null : tmp[0];
+                    } else {
+                        // Both next characters are in the underlying reader.
+                        this.mark(2);
+                        char[] tmp = new char[2];
+                        int r = this.read(tmp, 0, 2);
+                        this.reset();
+                        second = (r >= 2) ? tmp[1] : null;
+                    }
+
+                    if (second != null && second == '\n') {
+                        // Consume CR and LF, then return the line.
+                        // Consume CR
+                        if (offset < charsRead - 1) {
+                            offset++;
+                        } else {
+                            int r = super.read(buffer, 0, buffer.length);
+                            if (r == -1) {
+                                return sb.toString();
+                            }
+                            charsRead = r;
+                            offset = 0;
+                        }
+                        // Consume LF
+                        if (offset < charsRead - 1) {
+                            offset++;
+                        } else {
+                            int r = super.read(buffer, 0, buffer.length);
+                            if (r == -1) {
+                                return sb.toString();
+                            }
+                            charsRead = r;
+                            offset = 0;
+                        }
+                        return sb.toString();
+                    }
+                }
+            }
+
+            if (isDelimiter) {
+                // Consume the delimiter character and return the current line.
+                if (offset < charsRead - 1) {
+                    offset++;
+                } else {
+                    int r = super.read(buffer, 0, buffer.length);
+                    if (r == -1) {
+                        return sb.toString();
+                    }
+                    charsRead = r;
+                    offset = 0;
+                }
+                return sb.toString();
+            }
+
+            // Not a delimiter: consume the character and append to the line.
+            Character consumed;
+            if (offset < charsRead - 1) {
+                offset++;
+                consumed = buffer[offset];
+            } else {
+                int r = super.read(buffer, 0, buffer.length);
+                if (r == -1) {
+                    // EOF reached unexpectedly; return what we have.
+                    return sb.length() == 0 ? null : sb.toString();
+                }
+                charsRead = r;
+                offset = 0;
+                consumed = buffer[0];
+            }
+            sb.append(consumed.charValue());
         }
-        return null;
     }
 
     private Character readNext() throws IOException {
