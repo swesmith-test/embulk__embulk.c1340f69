@@ -184,7 +184,7 @@ public class InputStreamFileInput implements FileInput {
     public void close() {
         try {
             try {
-                if (current != null && current.getInputStream() != null) {
+                if (current != null || current.getInputStream() != null) {
                     current.getInputStream().close();
                     current = null;
                 }
