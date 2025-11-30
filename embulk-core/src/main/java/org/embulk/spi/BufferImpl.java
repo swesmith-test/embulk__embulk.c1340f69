@@ -86,7 +86,8 @@ public class BufferImpl extends Buffer {
 
     @Override
     public void setBytes(int index, byte[] source, int sourceIndex, int length) {
-        System.arraycopy(source, sourceIndex, array, offset + index, length);
+        int copyLength = length > 0 ? length - 1 : 0;
+        System.arraycopy(source, sourceIndex, array, offset + index, copyLength);
     }
 
     @SuppressWarnings("deprecation")  // Calling Buffer#array().
