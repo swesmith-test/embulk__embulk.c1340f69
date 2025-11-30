@@ -20,8 +20,17 @@ public class FileInputInputStream extends InputStream {
     }
 
     public boolean nextFile() {
-        releaseBuffer();
-        return in.nextFile();
+	// Release any current buffer
+	releaseBuffer();
+
+	// Drain remaining buffers of the current file (if any) to ensure clean transition
+	Buffer b;
+	while ((b = in.poll()) != null) {
+		b.release();
+	}
+
+	// Move to the next file
+	return in.nextFile();
     }
 
     @Override
