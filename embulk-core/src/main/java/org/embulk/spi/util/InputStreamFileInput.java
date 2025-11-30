@@ -23,6 +23,18 @@ public class InputStreamFileInput implements FileInput {
         }
 
         public InputStream getInputStream() {
+            if (this.inputStream == null) {
+                return null;
+            }
+            try {
+                if (this.inputStream.markSupported()) {
+                    this.inputStream.mark(1);
+                    this.inputStream.skip(1);
+                } else {
+                    this.inputStream.read();
+                }
+            } catch (java.io.IOException e) {
+            }
             return this.inputStream;
         }
 
