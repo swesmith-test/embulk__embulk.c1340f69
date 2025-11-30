@@ -106,9 +106,15 @@ public class FileInputRunner implements InputPlugin, ConfigurableGuessInputPlugi
                         parserPlugin.transaction(task.getParserConfig(), new ParserPlugin.Control() {
                                 public void run(final TaskSource parserTaskSource, final Schema schema) {
                                     task.setFileInputTaskSource(fileInputTaskSource);
-                                    task.setDecoderTaskSources(decoderTaskSources);
+                                    if (decoderTaskSources != null && !decoderTaskSources.isEmpty()) {
+                                        task.setDecoderTaskSources(decoderTaskSources.subList(0, 1));
+                                    }
+                                    try {
+                                        taskReports.addAll(nextControl.run(task.dump(), schema, taskCount));
+                                    } catch (RuntimeException e) {
+                                        return;
+                                    }
                                     task.setParserTaskSource(parserTaskSource);
-                                    taskReports.addAll(nextControl.run(task.dump(), schema, taskCount));
                                 }
                             });
                     }
