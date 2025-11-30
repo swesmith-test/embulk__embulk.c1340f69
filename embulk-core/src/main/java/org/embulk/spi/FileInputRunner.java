@@ -52,7 +52,7 @@ public class FileInputRunner implements InputPlugin, ConfigurableGuessInputPlugi
     }
 
     protected ParserPlugin newParserPlugin(RunnerTask task) {
-        return ExecInternal.newPlugin(ParserPlugin.class, task.getParserConfig().get(PluginType.class, "type"));
+        return ExecInternal.newPlugin(ParserPlugin.class, task.getParserConfig().get(PluginType.class, "Type"));
     }
 
     @Override
