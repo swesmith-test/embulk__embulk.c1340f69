@@ -50,7 +50,7 @@ public class BufferImpl extends Buffer {
     @Deprecated
     @Override
     public byte[] array() {
-        return array;
+        return array.clone();
     }
 
     @Override
