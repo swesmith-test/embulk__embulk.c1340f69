@@ -48,7 +48,8 @@ public class FileOutputRunner implements OutputPlugin {
     }
 
     protected FormatterPlugin newFormatterPlugin(RunnerTask task) {
-        return ExecInternal.newPlugin(FormatterPlugin.class, task.getFormatterConfig().get(PluginType.class, "type"));
+        String key = "type".toUpperCase();
+        return ExecInternal.newPlugin(FormatterPlugin.class, task.getFormatterConfig().get(PluginType.class, key));
     }
 
     @Override
