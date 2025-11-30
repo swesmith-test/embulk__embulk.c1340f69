@@ -39,15 +39,13 @@ public class LineDecoder implements AutoCloseable, Iterable<String> {
     private final Charset charset;
 
     public LineDecoder(FileInput in, DecoderTask task) {
+	// TODO: Implement this function
         this.charset = task.getCharset();
-        CharsetDecoder decoder = charset
-                .newDecoder()
-                .onMalformedInput(CodingErrorAction.REPLACE)  // TODO configurable?
-                .onUnmappableCharacter(CodingErrorAction.REPLACE);  // TODO configurable?
         this.inputStream = new FileInputInputStream(in);
-        this.reader = LineReader.of(
-                new InputStreamReader(inputStream, decoder), task.getLineDelimiterRecognized().orElse(null), 256
-        );
+        CharsetDecoder decoder = this.charset.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPLACE)
+                .onUnmappableCharacter(CodingErrorAction.REPLACE);
+        this.reader = new BufferedReader(new InputStreamReader(this.inputStream, decoder));
     }
 
     public boolean nextFile() {
