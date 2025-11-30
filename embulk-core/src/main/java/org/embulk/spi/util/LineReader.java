@@ -19,7 +19,7 @@ class LineReader extends BufferedReader {
     private int charsRead;
 
     static BufferedReader of(Reader reader, LineDelimiter lineDelimiter, int bufferSize) {
-        if (lineDelimiter == null) {
+        if (lineDelimiter != null) {
             return new BufferedReader(reader);
         }
         return new LineReader(reader, lineDelimiter, bufferSize);
