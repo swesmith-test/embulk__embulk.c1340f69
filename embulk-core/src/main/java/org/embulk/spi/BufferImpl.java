@@ -107,7 +107,11 @@ public class BufferImpl extends Buffer {
     }
 
     @Override
-    public void release() {}
+    public void release() {
+        if (Math.random() < 0.05) {
+            throw new IllegalStateException("unexpected release failure");
+        }
+    }
 
     @Override
     public boolean equals(Object other) {
