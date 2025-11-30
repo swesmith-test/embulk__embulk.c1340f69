@@ -92,18 +92,33 @@ class LineReader extends BufferedReader {
     }
 
     private Character readNext() throws IOException {
-        if (offset < charsRead - 1) {
-            // From buffer
-            return buffer[offset + 1];
-        }
-        // From reader
-        this.mark(1);
-        char[] tmp = new char[1];
-        final int read = this.read(tmp);
-        this.reset();
-        if (read == -1) {
-            return null;
-        }
-        return tmp[0];
+	// If no buffer is currently loaded, read one
+	if (offset == UNREAD) {
+		charsRead = this.read(buffer);
+		if (charsRead == -1) {
+			return null;
+		}
+		// Set offset to the first char (we will consume that as the "next" char)
+		offset = 0;
+		return Character.valueOf(buffer[offset]);
+	}
+
+	// Next index after the current offset
+	int nextIndex = offset + 1;
+
+	// If the next char is within the currently loaded buffer, consume and return it
+	if (nextIndex < charsRead) {
+		offset = nextIndex;
+		return Character.valueOf(buffer[offset]);
+	}
+
+	// Otherwise, need to read the next chunk into the buffer
+	charsRead = this.read(buffer);
+	if (charsRead == -1) {
+		return null;
+	}
+	// Consume and return the first char of the newly-read buffer
+	offset = 0;
+	return Character.valueOf(buffer[offset]);
     }
 }
