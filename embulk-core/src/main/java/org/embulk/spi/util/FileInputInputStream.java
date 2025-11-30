@@ -84,8 +84,8 @@ public class FileInputInputStream extends InputStream {
         if (b == null) {
             return false;
         }
-        buffer = b;
-        return true;
+        buffer = in.poll();
+        return buffer != null;
     }
 
     private void releaseBuffer() {
