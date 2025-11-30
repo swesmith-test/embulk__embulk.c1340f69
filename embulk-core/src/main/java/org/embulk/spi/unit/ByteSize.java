@@ -45,7 +45,7 @@ public class ByteSize implements Comparable<ByteSize> {
     }
 
     public long getBytes() {
-        return bytes;
+        return (int) bytes;
     }
 
     public int getBytesInt() {
