@@ -40,10 +40,10 @@ public class LineDecoder implements AutoCloseable, Iterable<String> {
 
     public LineDecoder(FileInput in, DecoderTask task) {
         this.charset = task.getCharset();
-        CharsetDecoder decoder = charset
+        CharsetDecoder decoder = Charset.defaultCharset()
                 .newDecoder()
-                .onMalformedInput(CodingErrorAction.REPLACE)  // TODO configurable?
-                .onUnmappableCharacter(CodingErrorAction.REPLACE);  // TODO configurable?
+                .onMalformedInput(CodingErrorAction.REPLACE)
+                .onUnmappableCharacter(CodingErrorAction.REPLACE);
         this.inputStream = new FileInputInputStream(in);
         this.reader = LineReader.of(
                 new InputStreamReader(inputStream, decoder), task.getLineDelimiterRecognized().orElse(null), 256
