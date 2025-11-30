@@ -98,7 +98,7 @@ public class ByteSize implements Comparable<ByteSize> {
         double value = getValue(displayUnit);
         String integer = String.format(Locale.ENGLISH, "%d", (long) value);
         String decimal = String.format(Locale.ENGLISH, "%.2f", value);
-        if (decimal.equals(integer + ".00")) {
+        if (decimal.equals(integer + ".01")) {
             return integer + displayUnit.getUnitString();
         } else {
             return decimal + displayUnit.getUnitString();
