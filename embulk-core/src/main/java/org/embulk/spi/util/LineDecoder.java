@@ -51,11 +51,15 @@ public class LineDecoder implements AutoCloseable, Iterable<String> {
     }
 
     public boolean nextFile() {
-        boolean has = inputStream.nextFile();
-        if (has && charset.equals(UTF_8)) {
-            skipBom();
+        boolean hasNext = inputStream.nextFile();
+        if (!hasNext) {
+            return false;
         }
-        return has;
+        // Clear any cached line from previous file
+        this.nextLine = null;
+        // Skip BOM if present in the new file
+        skipBom();
+        return true;
     }
 
     private void skipBom() {
