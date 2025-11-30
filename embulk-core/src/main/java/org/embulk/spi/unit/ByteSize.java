@@ -93,16 +93,19 @@ public class ByteSize implements Comparable<ByteSize> {
         throw new IllegalArgumentException("Unknown unit '" + unitString + "'");
     }
 
-    @Override
-    public String toString() {
-        double value = getValue(displayUnit);
-        String integer = String.format(Locale.ENGLISH, "%d", (long) value);
-        String decimal = String.format(Locale.ENGLISH, "%.2f", value);
-        if (decimal.equals(integer + ".00")) {
-            return integer + displayUnit.getUnitString();
-        } else {
-            return decimal + displayUnit.getUnitString();
-        }
+    @Override public String toString() {
+	// Format value in the selected display unit without unnecessary trailing zeros.
+	// Use BigDecimal for exact division (factors are powers of 2, thus terminating decimals).
+	try {
+		java.math.BigDecimal bytesBd = java.math.BigDecimal.valueOf(this.bytes);
+		java.math.BigDecimal factorBd = java.math.BigDecimal.valueOf(this.displayUnit.getFactor());
+		java.math.BigDecimal valueBd = bytesBd.divide(factorBd);
+		String number = valueBd.stripTrailingZeros().toPlainString();
+		return number + this.displayUnit.getUnitString();
+	} catch (ArithmeticException ex) {
+		// Fallback to double formatting (shouldn't happen with power-of-two factors).
+		return Double.toString(getValue(this.displayUnit)) + this.displayUnit.getUnitString();
+	}
     }
 
     @Override
