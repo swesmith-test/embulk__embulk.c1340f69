@@ -65,21 +65,15 @@ public class LineDecoder implements AutoCloseable, Iterable<String> {
                 reader.mark(3);
                 int firstChar = reader.read();
                 if (firstChar == 0xFEFF) {
-                    // skip BOM bytes
                     skip = true;
                 }
             }
         } catch (IOException ex) {
-            // Passing through intentionally.
         } finally {
             if (skip) {
-                // firstChar is skipped
-            } else {
-                // rollback to the marked position
                 try {
                     reader.reset();
                 } catch (IOException ex) {
-                    // unexpected
                     throw new RuntimeException(ex);
                 }
             }
