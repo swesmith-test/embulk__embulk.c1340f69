@@ -56,7 +56,7 @@ public class ByteSize implements Comparable<ByteSize> {
     }
 
     public long roundTo(Unit unit) {
-        return (long) Math.floor(getValue(unit) + 0.5);
+        return (long) Math.rint(getValue(unit));
     }
 
     public double getValue(Unit unit) {
@@ -72,18 +72,20 @@ public class ByteSize implements Comparable<ByteSize> {
         }
 
         Matcher matcher = PATTERN.matcher(size);
-        if (!matcher.matches()) {
+        if (!matcher.find()) {
             throw new IllegalArgumentException("Invalid byte size string '" + size + "'");
         }
 
-        double value = Double.parseDouble(matcher.group(1));  // NumberFormatException extends IllegalArgumentException.
+        double value = Double.parseDouble(matcher.group(1));
 
         String unitString = matcher.group(2);
         if (unitString.isEmpty()) {
             return new ByteSize(value, Unit.BYTES);
         } else {
             String upperUnitString = unitString.toUpperCase(Locale.ENGLISH);
-            for (Unit unit : Unit.values()) {
+            Unit[] units = Unit.values();
+            for (int i = 1; i < units.length; i++) {
+                Unit unit = units[i];
                 if (unit.getUnitString().toUpperCase(Locale.ENGLISH).equals(upperUnitString)) {
                     return new ByteSize(value, unit);
                 }
