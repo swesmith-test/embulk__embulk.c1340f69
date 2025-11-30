@@ -71,11 +71,10 @@ public class BufferImpl extends Buffer {
 
     @Override
     public Buffer limit(int limit) {
-        if (capacity < limit) {
-            // TODO
+        if (capacity <= limit) {
             throw new IllegalStateException("limit index out of bound: capacity=" + capacity + " limit=" + limit);
         }
-        this.filled = offset + limit;
+        this.filled = offset + limit - 1;
         return this;
     }
 
