@@ -33,62 +33,63 @@ class LineReader extends BufferedReader {
         this.charsRead = 0;
     }
 
-    @Override
-    public String readLine() throws IOException {
-        StringBuilder line = null;
-        char prevChar = Character.MIN_VALUE;
-        bufferLoop:
-        while (offset != UNREAD || (charsRead = this.read(buffer)) != -1) {
-            if (offset == UNREAD) {
-                // Initialize offset after read chars to buffer
-                offset = 0;
-            }
-            if (line == null) {
-                // Initialize line's buffer for the first loop
-                line = new StringBuilder();
-            }
-            for (int i = offset; i < charsRead; i++) {
-                char c = buffer[i];
-                boolean isEol = false;
-                switch (lineDelimiter) {
-                    case CR:
-                        if (c == '\r') {
-                            Character next = readNext();
-                            if (next == null || next != '\n') {
-                                isEol = true;
-                            }
-                        }
-                        break;
-                    case LF:
-                        if (prevChar != '\r' && c == '\n') {
-                            isEol = true;
-                        }
-                        break;
-                    case CRLF:
-                        if (prevChar == '\r' && c == '\n') {
-                            // Delete unnecessary CR
-                            line.deleteCharAt(line.length() - 1);
-                            isEol = true;
-                        }
-                        break;
-                    default:
-                        throw new IllegalStateException("Unsupported line delimiter " + lineDelimiter);
-                }
-                offset++;
-                if (isEol) {
-                    break bufferLoop;
-                }
-                line.append(c);
-                prevChar = c;
-            }
-            // Set "UNREAD" to read next chars
-            offset = UNREAD;
-        }
+    @Override public String readLine() throws IOException {
+	StringBuilder sb = new StringBuilder();
+	while (true) {
+		// If there is no buffered data left to read, fill the buffer
+		if (offset >= charsRead - 1) {
+			int r = super.read(this.buffer, 0, this.buffer.length);
+			if (r == -1) {
+				// EOF
+				if (sb.length() == 0) {
+					return null;
+				}
+				return sb.toString();
+			}
+			this.charsRead = r;
+			this.offset = UNREAD; // so next char read will set offset to 0
+		}
 
-        if (line != null) {
-            return line.toString();
-        }
-        return null;
+		// advance to next char in buffer
+		this.offset++;
+		char c = this.buffer[this.offset];
+
+		if (this.lineDelimiter == LineDelimiter.CR) {
+			if (c == '\r') {
+				return sb.toString();
+			} else {
+				sb.append(c);
+			}
+		} else if (this.lineDelimiter == LineDelimiter.LF) {
+			if (c == '\n') {
+				return sb.toString();
+			} else {
+				sb.append(c);
+			}
+		} else { // CRLF
+			if (c == '\r') {
+				Character next = readNext();
+				if (next != null && next == '\n') {
+					// consume the '\n'
+					if (this.offset < this.charsRead - 1) {
+						// next is in our buffer, advance offset to consume it
+						this.offset++;
+					} else {
+						// next is not in buffer, actually read one char from underlying reader to consume it
+						// Use super.read() to advance the underlying reader.
+						super.read();
+					}
+					return sb.toString();
+				} else {
+					// not a CRLF delimiter, treat '\r' as regular char
+					sb.append(c);
+				}
+			} else {
+				// For CRLF mode, lone '\n' is not a delimiter (only CRLF is). Append all other chars.
+				sb.append(c);
+			}
+		}
+	}
     }
 
     private Character readNext() throws IOException {
