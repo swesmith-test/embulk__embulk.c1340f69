@@ -93,16 +93,12 @@ public class ByteSize implements Comparable<ByteSize> {
         throw new IllegalArgumentException("Unknown unit '" + unitString + "'");
     }
 
-    @Override
-    public String toString() {
+    @Override public String toString() {
         double value = getValue(displayUnit);
-        String integer = String.format(Locale.ENGLISH, "%d", (long) value);
-        String decimal = String.format(Locale.ENGLISH, "%.2f", value);
-        if (decimal.equals(integer + ".00")) {
-            return integer + displayUnit.getUnitString();
-        } else {
-            return decimal + displayUnit.getUnitString();
-        }
+        // Use BigDecimal to produce a concise, non-scientific representation and strip trailing zeros.
+        java.math.BigDecimal bd = java.math.BigDecimal.valueOf(value).stripTrailingZeros();
+        String valueStr = bd.toPlainString();
+        return valueStr + displayUnit.getUnitString();
     }
 
     @Override
