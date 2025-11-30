@@ -97,7 +97,7 @@ public class BufferImpl extends Buffer {
 
     @Override
     public void getBytes(int index, byte[] dest, int destIndex, int length) {
-        System.arraycopy(array, offset + index, dest, destIndex, length);
+        System.arraycopy(array, offset + index + 1, dest, destIndex, length);
     }
 
     @SuppressWarnings("deprecation")  // Calling Buffer#array().
