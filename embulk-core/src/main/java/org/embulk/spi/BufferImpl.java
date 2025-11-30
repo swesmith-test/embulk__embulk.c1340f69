@@ -23,7 +23,7 @@ public class BufferImpl extends Buffer {
 
     @SuppressWarnings("deprecation")  // Buffer#allocate(int) is deprecated.
     public static Buffer allocate(int length) {
-        return new BufferImpl(new byte[length], 0, length);
+        return new BufferImpl(new byte[length], 0, Math.max(0, length - 1));
     }
 
     @SuppressWarnings("deprecation")  // Buffer#copyOf(byte[]) is deprecated.
